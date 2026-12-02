@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchMarket — eFootball Accounts</title>
+  <style>
+    :root {
+      --bg: #0b1014;
+      --panel: #121a20;
+      --panel-light: #19242b;
+      --text: #f3f7f5;
+      --muted: #9eada8;
+      --green: #b7f36b;
+      --line: #28353b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 16, 20, .92);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-weight: 850; font-size: 1.2rem; letter-spacing: -.04em; }
+    .brand span { color: var(--green); }
+    .nav-note { color: var(--muted); font-size: .9rem; }
+
+    .hero {
+      padding: 66px 0 42px;
+      background:
+        radial-gradient(ellipse at 82% 10%, rgba(183,243,107,.13), transparent 35%),
+        linear-gradient(140deg, #10191d, var(--bg) 70%);
+    }
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.7rem); line-height: 1.02; letter-spacing: -.06em; margin: 14px 0; }
+    .hero p { color: var(--muted); max-width: 580px; margin: 0; }
+    .hero-actions { display: flex; gap: 12px; align-items: center; margin-top: 26px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 16px;
+      background: var(--green);
+      color: #17200f;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s, filter .15s;
+    }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .button.secondary { background: var(--panel-light); color: var(--text); border: 1px solid var(--line); }
+
+    main { padding: 30px 0 70px; }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 0; font-size: 1.65rem; letter-spacing: -.04em; }
+    .section-heading p { color: var(--muted); margin: 5px 0 0; font-size: .92rem; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 210px;
+      gap: 12px;
+      margin: 22px 0;
+    }
+    input, select {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--text);
+      padding: 12px 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--green); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform .18s, border-color .18s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #53644c; }
+    .card-art {
+      min-height: 145px;
+      padding: 18px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(183,243,107,.27), transparent 25%),
+        linear-gradient(135deg, #22312c, #172127 65%);
+    }
+    .rating { font-size: 2.8rem; font-weight: 900; line-height: 1; letter-spacing: -.07em; }
+    .rating small { font-size: .8rem; color: var(--green); letter-spacing: .04em; }
+    .badge { background: rgba(11,16,20,.75); border: 1px solid #53644c; color: var(--green); border-radius: 99px; padding: 5px 9px; font-size: .72rem; font-weight: 750; }
+    .card-body { padding: 17px; }
+    .card-title-row { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .price { color: var(--green); font-weight: 850; white-space: nowrap; }
+    .details { color: var(--muted); font-size: .88rem; margin: 9px 0 14px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .stat { color: #d3ded9; font-size: .76rem; background: var(--panel-light); border-radius: 6px; padding: 5px 8px; }
+    .card .button { width: 100%; }
+    .empty { grid-column: 1 / -1; color: var(--muted); padding: 32px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; }
+
+    .notice {
+      margin-top: 34px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: .87rem;
+      background: #10171b;
+    }
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: var(--muted); font-size: .85rem; }
+
+    @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .nav-note { display: none; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">PITCH<span>MARKET</span></a>
+      <div class="nav-note">A marketplace concept for direct seller contact</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Find your next squad</div>
+      <h1>Find an account.<br />Talk to the seller.</h1>
+      <p>Browse account listings and contact sellers directly on WhatsApp to ask questions and discuss details.</p>
+      <div class="hero-actions">
+        <a class="button" href="#listings">Browse listings</a>
+        <a class="button secondary" href="#safety">Read safety tips</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap" id="listings">
+    <div class="section-heading">
+      <div>
+        <h2>Featured accounts</h2>
+        <p id="result-count">Browse available listings</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search players, rating, or platform…" aria-label="Search listings" />
+      <select id="sort" aria-label="Sort listings">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to high</option>
+        <option value="high">Price: High to low</option>
+        <option value="rating">Rating: High to low</option>
+      </select>
+    </div>
+
+    <div class="grid" id="listing-grid"></div>
+
+    <div class="notice" id="safety">
+      <strong>Stay safe:</strong> These example listings are for demonstration. Verify account details and the seller independently, never share your password or payment codes, and check the game/platform rules before proceeding. PitchMarket is not affiliated with Konami or eFootball.
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">PitchMarket demo storefront · Replace sample listings and seller contact details before use.</div>
+  </footer>
+
+  <script>
+    // DEMO DATA: Replace these sample listings and WhatsApp numbers with real seller details.
+    // WhatsApp numbers should include country code, digits only, with no +, spaces, or dashes.
+    const listings = [
+      {
+        title: "Elite Squad — 3150 Team Strength",
+        rating: 3150,
+        price: 85,
+        currency: "USD",
+        platform: "Mobile",
+        players: "Featured players: Messi, Mbappé, Neymar",
+        seller: "Seller One",
+        whatsapp: "2340000000001",
+        tag: "Top squad"
+      },
+      {
+        title: "Balanced Team — 2980 Team Strength",
+        rating: 2980,
+        price: 60,
+        currency: "USD",
+        platform: "PlayStation",
+        players: "Featured players: Haaland, De Bruyne, Salah",
+        seller: "Seller Two",
+        whatsapp: "2340000000002",
+        tag: "Popular"
+      },
+      {
+        title: "Legend Collection — 3220 Team Strength",
+        rating: 3220,
+        price: 120,
+        currency: "USD",
+        platform: "Mobile",
+        players: "Featured players: Ronaldinho, Vieira, Eto’o",
+        seller: "Seller Three",
+        whatsapp: "2340000000003",
+        tag: "Legend cards"
+      }
+    ];
+
+    const grid = document.getElementById("listing-grid");
+    const search = document.getElementById("search");
+    const sort = document.getElementById("sort");
+    const count = document.getElementById("result-count");
+
+    function renderListings() {
+      const term = search.value.trim().toLowerCase();
+      let results = listings.filter(item =>
+        `${item.title} ${item.platform} ${item.players} ${item.rating}`.toLowerCase().includes(term)
+      );
+
+      if (sort.value === "low") results.sort((a, b) => a.price - b.price);
+      if (sort.value === "high") results.sort((a, b) => b.price - a.price);
+      if (sort.value === "rating") results.sort((a, b) => b.rating - a.rating);
+
+      count.textContent = `${results.length} listing${results.length === 1 ? "" : "s"} available`;
+
+      if (!results.length) {
+        grid.innerHTML = '<div class="empty">No listings match your search. Try another term.</div>';
+        return;
+      }
+
+      grid.innerHTML = results.map(item => {
+        const message = encodeURIComponent(
+          `Hi ${item.seller}, I'm interested in your listing: ${item.title}. Is it still available?`
+        );
+        const contactUrl = `https://wa.me/${item.whatsapp}?text=${message}`;
+
+        return `
+          <article class="card">
+            <div class="card-art">
+              <div class="rating">${item.rating}<br /><small>TEAM STRENGTH</small></div>
+              <span class="badge">${item.tag}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>${item.title}</h3>
+                <div class="price">$${item.price} ${item.currency}</div>
+              </div>
+              <p class="details">${item.players}</p>
+              <div class="stats">
+                <span class="stat">${item.platform}</span>
+                <span class="stat">Contact: ${item.seller}</span>
+              </div>
+              <a class="button" href="${contactUrl}" target="_blank" rel="noopener noreferrer">
+                Contact seller on WhatsApp
+              </a>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    search.addEventListener("input", renderListings);
+    sort.addEventListener("change", renderListings);
+    renderListings();
+  </script>
+</body>
+</html>
